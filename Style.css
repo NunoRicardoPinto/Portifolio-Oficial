@@ -1,0 +1,1532 @@
+
+/* ==================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS CSS
+================================================== */
+
+/*
+   :root representa o elemento principal do documento HTML.
+
+   É utilizado para declarar variáveis CSS globais.
+   Assim, podemos reutilizar as mesmas cores e valores
+   em diferentes partes do projeto.
+
+   Vantagem:
+   Se quisermos alterar o fundo do site, basta modificar
+   --background aqui, sem procurar todas as ocorrências.
+*/
+
+:root {
+
+    /* Cor principal do fundo da página */
+    --background: #090909;
+
+    /* Cor dos cartões e áreas secundárias */
+    --surface: #151515;
+
+    /* Cor utilizada quando o rato passa sobre os cartões */
+    --surface-hover: #202020;
+
+    /* Cor principal dos textos */
+    --text-primary: #ffffff;
+
+    /* Cor dos textos secundários */
+    --text-secondary: #a0a0a0;
+
+    /* Cor das linhas e contornos */
+    --border: #303030;
+
+    /* Cor de destaque */
+    --accent: #ffffff;
+
+    /* Família tipográfica utilizada no projeto */
+    --font-main: 'Inter', sans-serif;
+
+    /* Largura máxima das secções principais */
+    --container-width: 1100px;
+}
+
+
+/*
+   O seletor universal (*) seleciona todos os elementos.
+
+   margin: 0 remove as margens padrão.
+   padding: 0 remove os espaçamentos internos padrão.
+
+   box-sizing: border-box faz com que a largura e altura
+   incluam o conteúdo, o padding e a borda.
+
+   Isto facilita o cálculo das dimensões dos elementos.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/*
+   html seleciona o elemento raiz do documento.
+
+   scroll-behavior: smooth cria uma deslocação suave
+   quando o utilizador clica nos links internos.
+
+   scroll-padding-top evita que os títulos das secções
+   fiquem demasiado próximos do topo durante a navegação.
+*/
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+/*
+   body representa toda a área visível da página.
+
+   Aqui definimos as configurações visuais gerais:
+   fundo, cor do texto, fonte e espaçamento entre linhas.
+*/
+
+body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+
+/*
+   Remove a decoração padrão dos links.
+
+   color: inherit faz com que os links herdem
+   a cor do elemento onde estão inseridos.
+*/
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/*
+   Remove o destaque azul que alguns dispositivos
+   apresentam quando o utilizador toca num link.
+*/
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/*
+   max-width: impede que a imagem ultrapasse o elemento pai.
+
+   display: block elimina alguns espaços indesejados
+   que podem aparecer abaixo das imagens.
+*/
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/*
+   CLASSE REUTILIZÁVEL: section-container
+
+   min():
+   Escolhe o menor valor entre 90% da largura disponível
+   e o valor máximo de 1100px.
+
+   margin: 0 auto centraliza horizontalmente o elemento.
+
+   Utilizamos esta classe em várias secções para manter
+   o mesmo alinhamento em toda a página.
+*/
+
+.section-container {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   2. HEADER — CABEÇALHO PRINCIPAL
+================================================== */
+
+
+/*
+   width: 100% ocupa toda a largura disponível.
+
+   background-color define a cor do cabeçalho.
+
+   border-bottom cria uma linha inferior discreta,
+   separando o cabeçalho do restante conteúdo.
+*/
+
+.header {
+    width: 100%;
+    background-color: #19171f;
+    border-bottom: 1px solid var(--border);
+}
+
+
+/*
+   max-width limita a largura do conteúdo.
+
+   margin: 0 auto centraliza o container.
+
+   min-height define a altura mínima.
+
+   padding cria espaço interno lateral.
+
+   display: flex ativa o Flexbox.
+
+   align-items: center centraliza verticalmente os filhos.
+
+   justify-content: space-between distribui os elementos
+   horizontalmente, deixando espaço entre eles.
+
+   gap define a distância mínima entre os elementos.
+*/
+
+.header-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    min-height: 70px;
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/*
+   Estilização do logótipo.
+
+   font-weight controla a espessura das letras.
+
+   letter-spacing reduz o espaço entre caracteres.
+
+   white-space: nowrap impede que o nome passe
+   para uma segunda linha.
+*/
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+
+/*
+   Selecionamos apenas os spans que estão dentro
+   de elementos com a classe logo.
+
+   Assim, o ponto do logótipo recebe outra cor,
+   sem alterar o restante texto.
+*/
+
+.logo span {
+    color: #999999;
+}
+
+
+/*
+   navigation:
+   Organiza os links do menu utilizando Flexbox.
+
+   gap controla o espaço entre cada link.
+*/
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+
+/*
+   Os links do menu e das redes sociais recebem
+   uma cor secundária e um tamanho reduzido.
+
+   transition cria uma mudança gradual de cor
+   quando o utilizador interage com os links.
+*/
+
+.navigation a,
+.social-links a {
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+
+/*
+   :hover é uma pseudoclasse.
+
+   Aplica o estilo quando o ponteiro do rato
+   está sobre o link.
+*/
+
+.navigation a:hover,
+.social-links a:hover {
+    color: var(--text-primary);
+}
+
+
+/*
+   Agrupa os links das redes sociais.
+
+   display: flex coloca os links lado a lado.
+   gap define o espaçamento entre eles.
+*/
+
+.social-links {
+    display: flex;
+    gap: 18px;
+}
+
+
+/* ==================================================
+   3. NAVEGAÇÃO SECUNDÁRIA
+================================================== */
+
+
+/*
+   Cria uma linha inferior para separar
+   a navegação secundária das restantes secções.
+*/
+
+.sub-navigation {
+    border-bottom: 1px solid var(--border);
+}
+
+
+/*
+   Centraliza os elementos da navegação secundária.
+
+   max-width limita a largura.
+   margin: auto centraliza o container.
+   padding cria espaço lateral.
+
+   Flexbox organiza os links horizontalmente.
+*/
+
+.sub-navigation-container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+
+/*
+   Os links recebem espaçamento vertical
+   para criar uma área de navegação confortável.
+
+   color define a aparência normal dos links.
+*/
+
+.sub-navigation a {
+    padding: 17px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/*
+   A classe active destaca o separador selecionado.
+
+   border-bottom cria uma linha branca na parte inferior.
+   Esta linha ajuda a identificar visualmente o separador.
+*/
+
+.sub-navigation a.active {
+    color: var(--text-primary);
+    border-bottom: 2px solid #ffffff;
+}
+
+
+/*
+   margin-left: auto ocupa o espaço disponível à esquerda.
+
+   Isto empurra o texto "Portfólio pessoal"
+   para o lado direito da navegação.
+*/
+
+.sub-navigation span {
+    margin-left: auto;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* ==================================================
+   4. HERO — APRESENTAÇÃO INICIAL
+================================================== */
+
+
+/*
+   A secção hero é a primeira área de conteúdo.
+
+   padding-top e padding-bottom criam espaço vertical,
+   evitando que a apresentação fique demasiado próxima
+   das barras de navegação e da secção seguinte.
+*/
+
+.hero {
+    padding-top: 75px;
+    padding-bottom: 55px;
+}
+
+
+/*
+   Limita a largura do conteúdo de apresentação.
+
+   Isto melhora a leitura e evita linhas de texto
+   excessivamente compridas.
+*/
+
+.hero-content {
+    max-width: 850px;
+}
+
+
+/*
+   Agrupa o texto e a fotografia.
+
+   justify-content: space-between separa os dois elementos.
+
+   gap estabelece um espaço entre a fotografia e o texto.
+
+   align-items: center alinha os elementos verticalmente.
+*/
+
+.hero-introduction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+
+/*
+   Define a largura máxima do bloco textual.
+*/
+
+.hero-text {
+    max-width: 550px;
+}
+
+
+/*
+   Pequeno texto de identificação acima do título.
+
+   letter-spacing aumenta o espaçamento entre letras,
+   criando uma aparência mais editorial.
+*/
+
+.greeting {
+    color: var(--text-secondary);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+
+/*
+   Estilização do título principal.
+
+   clamp() permite adaptar o tamanho da fonte.
+
+   Sintaxe:
+   clamp(valor mínimo, valor preferencial, valor máximo).
+
+   Assim, o título adapta-se à largura do ecrã
+   sem ficar demasiado pequeno ou demasiado grande.
+
+   font-weight: 700 aplica negrito.
+
+   letter-spacing negativo aproxima as letras.
+
+   line-height controla a distância entre linhas.
+*/
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 53px);
+    font-weight: 700;
+    letter-spacing: -2.5px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+
+/*
+   O h2 complementa o título principal.
+
+   Utilizamos um peso normal para criar contraste
+   entre o título e a descrição da formação.
+*/
+
+.hero h2 {
+    font-size: 19px;
+    font-weight: 400;
+    color: #c5c5c5;
+    line-height: 1.5;
+}
+
+
+/*
+   Área da fotografia.
+
+   width e height definem as dimensões.
+
+   flex-shrink: 0 impede que a fotografia encolha
+   quando o espaço disponível diminui.
+
+   overflow: hidden esconde qualquer parte da imagem
+   que ultrapasse os limites do container.
+
+   border-radius arredonda os cantos.
+*/
+
+.profile-image {
+    width: 135px;
+    height: 145px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+
+/*
+   Faz a imagem ocupar toda a área disponível.
+
+   object-fit: cover mantém as proporções da imagem
+   e corta o excesso quando necessário.
+
+   Isto evita que a fotografia fique deformada.
+*/
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/*
+   Agrupa os dois links de ação.
+
+   display: flex coloca-os lado a lado.
+   gap cria espaço entre eles.
+   margin-top separa os links da apresentação.
+*/
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+
+/*
+   Botão principal.
+
+   background-color define o fundo branco.
+   color define o texto preto.
+   padding cria espaço interno.
+   border-radius arredonda os cantos.
+
+   A transição torna a alteração de fundo mais suave.
+*/
+
+.button-primary {
+    background-color: #ffffff;
+    color: #080808;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+
+/*
+   Efeito de interação do botão principal.
+*/
+
+.button-primary:hover {
+    background-color: #d5d5d5;
+}
+
+
+/*
+   Estilo do botão secundário.
+
+   Ao contrário do principal, não possui fundo.
+   Isto cria uma hierarquia visual entre as ações.
+*/
+
+.button-secondary {
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+
+/*
+   Altera a cor do link secundário ao passar o rato.
+*/
+
+.button-secondary:hover {
+    color: var(--text-secondary);
+}
+
+
+/*
+   Texto descritivo da apresentação.
+
+   max-width controla o comprimento das linhas,
+   facilitando a leitura.
+*/
+
+.hero-description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 800px;
+    margin-top: 25px;
+}
+
+
+/* ==================================================
+   5. CONFIGURAÇÕES DAS SECÇÕES GERAIS
+================================================== */
+
+
+/*
+   Agrupamos várias classes porque estas secções
+   partilham características visuais.
+
+   O objetivo é evitar repetir as mesmas declarações.
+
+   padding cria espaço vertical dentro das secções.
+
+   border-top separa visualmente uma secção da seguinte.
+*/
+
+.about,
+.projects,
+.skills,
+.education,
+.contact {
+    padding-top: 65px;
+    padding-bottom: 65px;
+    border-top: 1px solid var(--border);
+}
+
+
+/*
+   Espaçamento inferior do bloco de títulos.
+*/
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+
+/*
+   Identificação numérica de cada secção.
+
+   text-transform não é necessário aqui porque
+   o próprio texto HTML já está em maiúsculas.
+*/
+
+.section-label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+
+/*
+   Títulos das secções.
+
+   font-weight controla a espessura.
+   letter-spacing ajusta o espaço entre caracteres.
+*/
+
+.section-heading h2 {
+    font-size: 27px;
+    letter-spacing: -0.8px;
+    font-weight: 600;
+}
+
+
+/*
+   O seletor > p seleciona apenas os parágrafos
+   que são filhos diretos de section-heading.
+
+   Isto impede que a regra afete outros parágrafos
+   dentro de elementos mais profundos.
+*/
+
+.section-heading > p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+
+/* ==================================================
+   6. SECÇÃO SOBRE MIM
+================================================== */
+
+
+/*
+   Limita a largura dos textos da apresentação pessoal.
+
+   Uma linha de texto demasiado longa dificulta a leitura.
+*/
+
+.about-content {
+    max-width: 780px;
+}
+
+
+/*
+   Estilização dos parágrafos da apresentação.
+
+   line-height: 1.9 aumenta a distância entre linhas,
+   proporcionando maior conforto de leitura.
+*/
+
+.about-content p {
+    color: #b5b5b5;
+    font-size: 15px;
+    margin-bottom: 16px;
+    line-height: 1.9;
+}
+
+
+/* ==================================================
+   7. SECÇÃO DE PROJETOS
+================================================== */
+
+
+/*
+   CSS GRID:
+
+   display: grid ativa o sistema de grelha.
+
+   repeat(3, 1fr) cria três colunas com a mesma proporção.
+
+   1fr significa uma fração do espaço disponível.
+
+   gap controla a distância entre os cartões.
+*/
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+
+/*
+   Cada project-card representa um cartão independente.
+
+   display: flex e flex-direction: column
+   organizam o conteúdo verticalmente.
+
+   min-height define uma altura mínima para uniformizar
+   os cartões, mesmo quando os textos têm comprimentos diferentes.
+
+   transition permite animar as alterações visuais.
+*/
+
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 255px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/*
+   Efeito hover dos cartões.
+
+   transform: translateY(-4px) desloca o cartão
+   ligeiramente para cima.
+
+   A alteração de fundo e borda reforça a interação.
+*/
+
+.project-card:hover {
+    background-color: var(--surface-hover);
+    border-color: #555555;
+    transform: translateY(-4px);
+}
+
+
+/*
+   Identificação do número do projeto.
+*/
+
+.project-number {
+    color: var(--text-secondary);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+
+/*
+   Título de cada projeto.
+*/
+
+.project-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+
+/*
+   Descrição dos projetos.
+
+   margin-bottom cria espaço entre a descrição
+   e as tecnologias utilizadas.
+*/
+
+.project-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/*
+   Tecnologias de cada projeto.
+
+   flex-wrap: wrap permite que as etiquetas passem
+   para a linha seguinte quando não existe espaço.
+
+   margin-top: auto utiliza o espaço livre disponível
+   para manter as tecnologias mais abaixo no cartão.
+*/
+
+.project-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    margin-bottom: 18px;
+}
+
+
+/*
+   Cada span representa uma etiqueta de tecnologia.
+
+   border e border-radius criam pequenos identificadores
+   visuais semelhantes a etiquetas.
+*/
+
+.project-technologies span {
+    font-size: 10px;
+    color: #d0d0d0;
+    padding: 5px 9px;
+    border: 1px solid #414141;
+    border-radius: 4px;
+}
+
+
+/*
+   Link de acesso ao projeto.
+
+   width: fit-content faz com que o elemento ocupe
+   apenas a largura necessária ao seu conteúdo.
+*/
+
+.project-link {
+    font-size: 13px;
+    font-weight: 500;
+    width: fit-content;
+}
+
+
+/*
+   Efeito hover do link do projeto.
+*/
+
+.project-link:hover {
+    color: var(--text-secondary);
+}
+
+
+/* ==================================================
+   8. SECÇÃO DE COMPETÊNCIAS
+================================================== */
+
+
+/*
+   Criamos uma grelha com quatro colunas.
+
+   Cada competência ocupa uma célula da grelha.
+
+   repeat(4, 1fr) distribui igualmente o espaço
+   entre as quatro colunas.
+*/
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+
+/*
+   Cartão individual de competência.
+
+   padding cria espaço interno.
+   border define o contorno.
+   border-radius arredonda os cantos.
+
+   transition suaviza a alteração de fundo.
+*/
+
+.skill-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+
+/*
+   Altera o fundo do cartão quando o rato passa por cima.
+*/
+
+.skill-item:hover {
+    background-color: var(--surface-hover);
+}
+
+
+/*
+   Número identificador da competência.
+*/
+
+.skill-item span {
+    color: #777777;
+    font-size: 11px;
+}
+
+
+/*
+   Nome da tecnologia.
+*/
+
+.skill-item h3 {
+    font-size: 15px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+
+/*
+   Pequena descrição da tecnologia.
+*/
+
+.skill-item p {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+/* ==================================================
+   9. SECÇÃO DE FORMAÇÃO ACADÉMICA
+================================================== */
+
+
+/*
+   O cartão de formação utiliza Flexbox.
+
+   justify-content: space-between separa os dados
+   académicos do estado do curso.
+
+   gap evita que os elementos fiquem demasiado próximos.
+*/
+
+.education-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 25px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+
+/*
+   Período de formação.
+*/
+
+.education-date {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/*
+   Nome do curso.
+*/
+
+.education-card h3 {
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+
+/*
+   Nome da instituição.
+*/
+
+.education-card p {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+
+/*
+   Localização da instituição.
+*/
+
+.education-location {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/*
+   Etiqueta de estado do curso.
+
+   white-space: nowrap impede que o texto
+   "Em curso" seja dividido em duas linhas.
+*/
+
+.education-status {
+    font-size: 11px;
+    color: #dddddd;
+    border: 1px solid #555555;
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+
+/* ==================================================
+   10. SECÇÃO DE CONTACTOS
+================================================== */
+
+
+/*
+   display: flex coloca os links lado a lado.
+
+   flex-wrap: wrap permite que os links mudem
+   para outra linha quando o ecrã for pequeno.
+
+   gap define a distância entre os links.
+*/
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/*
+   Cada link recebe aparência de pequeno botão.
+
+   border define o contorno.
+   background-color define o fundo.
+   padding cria espaço interno.
+   transition suaviza as mudanças de aparência.
+*/
+
+.contact-links a {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+
+/*
+   Quando o rato passa sobre um contacto,
+   o fundo fica branco e o texto preto.
+
+   É uma inversão de cores que mantém
+   a identidade minimalista do projeto.
+*/
+
+.contact-links a:hover {
+    background-color: #ffffff;
+    color: #090909;
+}
+
+
+/* ==================================================
+   11. FOOTER — RODAPÉ
+================================================== */
+
+
+/*
+   O footer tem um fundo ligeiramente diferente
+   para distinguir visualmente o final da página.
+*/
+
+.footer {
+    background-color: #19171f;
+    border-top: 1px solid var(--border);
+}
+
+
+/*
+   Organiza os elementos do rodapé horizontalmente.
+
+   min-height define a altura mínima.
+
+   justify-content: space-between distribui
+   os elementos ao longo da largura disponível.
+*/
+
+.footer-container {
+    max-width: 1100px;
+    min-height: 85px;
+    margin: auto;
+    padding: 20px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/*
+   Os textos e o link final recebem uma cor secundária
+   e tamanho reduzido.
+*/
+
+.footer p,
+.footer > div > a:last-child {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+/*
+   last-child seleciona o último filho de cada
+   footer-container que corresponda ao seletor.
+
+   Aqui destaca o link "Voltar ao início".
+*/
+
+.footer > div > a:last-child:hover {
+    color: #ffffff;
+}
+
+
+/* ==================================================
+   12. RESPONSIVIDADE — TABLETS
+================================================== */
+
+
+/*
+   MEDIA QUERY:
+
+   @media permite aplicar regras CSS dependendo
+   das características do dispositivo ou ecrã.
+
+   max-width: 900px significa que estas regras
+   serão aplicadas quando a largura for igual
+   ou inferior a 900px.
+*/
+
+@media (max-width: 900px) {
+
+    /*
+       Permite que os elementos do cabeçalho
+       ocupem mais do que uma linha se necessário.
+    */
+    .header-container {
+        flex-wrap: wrap;
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+
+    /*
+       A navegação passa para uma nova linha.
+
+       order: 3 coloca-a depois dos outros elementos
+       dentro do container Flexbox.
+    */
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+
+    /*
+       A grelha dos projetos passa de três
+       para duas colunas.
+    */
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /*
+       Mantemos duas colunas nas competências
+       para evitar cartões demasiado estreitos.
+    */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==================================================
+   13. RESPONSIVIDADE — TELEMÓVEIS
+================================================== */
+
+
+/*
+   Estas regras são aplicadas em ecrãs
+   com largura igual ou inferior a 600px.
+*/
+
+@media (max-width: 600px) {
+
+    /*
+       Reduz o espaço entre os elementos do cabeçalho.
+    */
+    .header-container {
+        gap: 15px;
+    }
+
+
+    /*
+       Ajusta o menu para dispositivos móveis.
+       Os links ficam alinhados à esquerda
+       e podem passar para uma nova linha.
+    */
+    .navigation {
+        gap: 15px;
+        justify-content: flex-start;
+    }
+
+
+    /*
+       Reduz o tamanho dos links de navegação
+       para caberem melhor em ecrãs pequenos.
+    */
+    .navigation a {
+        font-size: 11px;
+    }
+
+
+    /*
+       Reduz o espaço entre os links sociais.
+    */
+    .social-links {
+        gap: 10px;
+    }
+
+
+    /*
+       Reduz o tamanho dos textos sociais.
+    */
+    .social-links a {
+        font-size: 11px;
+    }
+
+
+    /*
+       Diminui o espaçamento da navegação secundária.
+    */
+    .sub-navigation-container {
+        gap: 18px;
+    }
+
+
+    /*
+       Reduz o tamanho dos links secundários.
+    */
+    .sub-navigation a {
+        font-size: 11px;
+    }
+
+
+    /*
+       Esconde o texto auxiliar no telemóvel
+       para libertar espaço horizontal.
+    */
+    .sub-navigation span {
+        display: none;
+    }
+
+
+    /*
+       Reduz o espaço vertical da apresentação.
+    */
+    .hero {
+        padding-top: 50px;
+        padding-bottom: 40px;
+    }
+
+
+    /*
+       Alinha o texto e a fotografia pelo topo.
+
+       O gap reduzido mantém os dois elementos
+       próximos sem comprometer a leitura.
+    */
+    .hero-introduction {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+
+    /*
+       Diminui o tamanho do título principal
+       para evitar que ocupe demasiado espaço.
+    */
+    .hero h1 {
+        font-size: 35px;
+        letter-spacing: -1.5px;
+    }
+
+
+    /*
+       Reduz o tamanho do subtítulo.
+    */
+    .hero h2 {
+        font-size: 15px;
+    }
+
+
+    /*
+       Redimensiona a fotografia para o telemóvel.
+    */
+    .profile-image {
+        width: 90px;
+        height: 105px;
+    }
+
+
+    /*
+       Permite que os botões passem para outra linha
+       se não existir espaço horizontal suficiente.
+    */
+    .hero-actions {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+
+    /*
+       Reduz as dimensões do botão principal.
+    */
+    .button-primary {
+        font-size: 12px;
+        padding: 12px 14px;
+    }
+
+
+    /*
+       Reduz o tamanho da descrição.
+    */
+    .hero-description {
+        font-size: 13px;
+    }
+
+
+    /*
+       Diminui o espaçamento vertical de todas as secções.
+
+       Agrupamos os seletores porque partilham
+       exatamente a mesma configuração.
+    */
+    .about,
+    .projects,
+    .skills,
+    .education,
+    .contact {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+
+    /*
+       Reduz o tamanho dos títulos das secções.
+    */
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+
+    /*
+       Os projetos passam a ocupar uma única coluna.
+
+       Isto permite que cada cartão utilize
+       toda a largura disponível.
+    */
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Mantemos duas colunas nas competências,
+       mesmo em telemóveis.
+    */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+
+    /*
+       Reduz o espaço interno dos cartões de competências.
+    */
+    .skill-item {
+        padding: 14px;
+    }
+
+
+    /*
+       Reduz o tamanho dos nomes das tecnologias.
+    */
+    .skill-item h3 {
+        font-size: 13px;
+    }
+
+
+    /*
+       Reduz o tamanho das descrições das competências.
+    */
+    .skill-item p {
+        font-size: 10px;
+    }
+
+
+    /*
+       A formação passa a ter organização vertical.
+
+       Isto impede que o estado do curso
+       fique apertado ao lado dos dados académicos.
+    */
+    .education-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    /*
+       O rodapé também passa para uma disposição vertical.
+
+       text-align: center centraliza os elementos.
+    */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   14. ACESSIBILIDADE
+================================================== */
+
+
+/*
+   :focus-visible identifica elementos que receberam
+   foco através de mecanismos de navegação,
+   como o teclado.
+
+   outline cria um contorno visível sem alterar
+   as dimensões do elemento.
+
+   Isto ajuda utilizadores que navegam sem rato.
+*/
+
+a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/*
+   prefers-reduced-motion verifica se o utilizador
+   configurou o sistema operativo para reduzir animações.
+
+   Nesse caso, reduzimos as transições para praticamente
+   zero e retiramos a deslocação suave.
+
+   É uma medida de acessibilidade para pessoas
+   que preferem ou necessitam de menos movimento visual.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+}

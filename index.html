@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!--
+        VIEWPORT:
+        Faz com que a página se adapte à largura do dispositivo.
+        É essencial para a responsividade em telemóveis e tablets.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+        DESCRIPTION:
+        Descrição da página utilizada por motores de pesquisa
+        para compreender o conteúdo do portfólio.
+    -->
+    <meta name="description"
+          content="Portfólio pessoal de Nuno Pinto, estudante de Engenharia Informática e Comunicações, interessado em desenvolvimento de software.">
+
+    <!--
+        AUTHOR:
+        Identifica o autor do conteúdo da página.
+    -->
+    <meta name="author" content="Nuno Pinto">
+
+    <!--
+        TITLE:
+        Define o título que aparece no separador do navegador.
+    -->
+    <title>Nuno Pinto | Portfólio</title>
+
+
+    <!-- =====================================
+         GOOGLE FONTS
+    ====================================== -->
+
+    <!--
+        Preconnect:
+        Estabelece antecipadamente uma ligação aos servidores
+        do Google Fonts, ajudando a reduzir o tempo de carregamento.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!--
+        Importa a fonte Inter, com diferentes pesos:
+        400 = normal;
+        500 = médio;
+        600 = semibold;
+        700 = negrito;
+        800 = extra negrito.
+
+        Escolhemos Inter porque tem uma aparência moderna
+        e funciona bem em interfaces minimalistas.
+    -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================
+         FICHEIRO CSS
+    ====================================== -->
+
+    <!--
+        Liga o documento HTML ao ficheiro CSS.
+        "href" indica a localização do ficheiro.
+        "rel=stylesheet" informa que se trata de uma folha de estilos.
+    -->
+    <link rel="stylesheet" href="Style.css">
+
+</head>
+
+
+<body>
+
+    <!--
+        BODY:
+        Contém todos os elementos visíveis da página.
+    -->
+
+
+    <!-- =====================================
+         1. HEADER — CABEÇALHO PRINCIPAL
+    ====================================== -->
+
+    <!--
+        HEADER:
+        Elemento semântico utilizado para representar
+        o cabeçalho da página.
+    -->
+    <header class="header">
+
+        <!--
+            Container:
+            Agrupa os elementos do cabeçalho.
+            Permite controlar a largura, alinhamento e espaçamento.
+        -->
+        <div class="header-container">
+
+
+            <!--
+                LOGÓTIPO:
+                Utilizamos uma âncora para permitir que o utilizador
+                volte ao início da página ao clicar no nome.
+            -->
+            <a href="#inicio" class="logo">
+
+                NUNO PINTO
+
+                <!--
+                    O ponto é colocado num span para permitir
+                    aplicar uma cor diferente apenas a esse elemento.
+                -->
+                <span>.</span>
+
+            </a>
+
+
+            <!--
+                NAV:
+                Elemento semântico utilizado para agrupar
+                os principais links de navegação.
+            -->
+            <nav class="navigation">
+
+                <!--
+                    Os links com # apontam para secções
+                    que possuem o mesmo valor no atributo id.
+                -->
+                <a href="#inicio">Início</a>
+
+                <a href="#sobre">Sobre mim</a>
+
+                <a href="#projetos">Projetos</a>
+
+                <a href="#competencias">Competências</a>
+
+                <a href="#contactos">Contactos</a>
+
+            </nav>
+
+
+            <!--
+                Redes sociais:
+                Links externos para os perfis profissionais.
+                target="_blank" abre o link noutro separador.
+                rel="noopener noreferrer" melhora a segurança
+                ao abrir páginas externas.
+            -->
+            <div class="social-links">
+
+                <a
+                    href="https://github.com/NunoRicardoPinto"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub ↗
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         2. NAVEGAÇÃO SECUNDÁRIA
+    ====================================== -->
+
+    <!--
+        Esta área reproduz a segunda barra de navegação
+        existente na referência visual.
+
+        É independente do header principal.
+    -->
+    <div class="sub-navigation">
+
+        <div class="sub-navigation-container">
+
+            <!--
+                A classe active identifica o separador
+                que queremos destacar visualmente.
+            -->
+            <a href="#inicio" class="active">
+                Conheça o Nuno
+            </a>
+
+            <a href="#sobre">
+                Minha experiência
+            </a>
+
+            <span>
+                Portfólio pessoal
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         MAIN — CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <!--
+        MAIN:
+        Representa o conteúdo principal da página.
+        Deve existir apenas um main principal por documento.
+    -->
+    <main>
+
+
+        <!-- =====================================
+             3. HERO — APRESENTAÇÃO
+        ====================================== -->
+
+        <!--
+            SECTION:
+            Agrupa uma área temática da página.
+
+            id="inicio":
+            Permite que os links de navegação direcionem
+            o utilizador para esta secção.
+
+            section-container:
+            Classe utilizada para controlar a largura e centralização.
+        -->
+        <section class="hero section-container" id="inicio">
+
+            <div class="hero-content">
+
+                <!--
+                    Agrupa o texto de apresentação
+                    e a fotografia de perfil.
+                -->
+                <div class="hero-introduction">
+
+
+                    <!-- Informações textuais da apresentação -->
+                    <div class="hero-text">
+
+                        <!-- Identificação da secção -->
+                        <p class="greeting">
+                            PORTFÓLIO PESSOAL
+                        </p>
+
+                        <!--
+                            H1:
+                            É o título principal da página.
+                            Deve identificar claramente o assunto principal.
+                        -->
+                        <h1>
+                            Olá, sou o Nuno.
+                        </h1>
+
+                        <!--
+                            H2:
+                            Complementa o título principal,
+                            apresentando a formação académica.
+                        -->
+                        <h2>
+                            Estudante de Engenharia Informática
+                            e Comunicações.
+                        </h2>
+
+                    </div>
+
+
+                    <!--
+                        Fotografia de perfil:
+                        O elemento img apresenta a imagem.
+                        src indica o caminho do ficheiro.
+                        alt fornece uma descrição alternativa
+                        para leitores de ecrã e quando a imagem falha.
+                    -->
+                    <div class="profile-image">
+
+                        <img
+                            src="IMG/perfil1.jpg"
+                            alt="Fotografia de Nuno Pinto"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!--
+                    BOTÕES DE AÇÃO:
+                    Agrupam os links mais importantes
+                    da apresentação.
+                -->
+                <div class="hero-actions">
+
+                    <!--
+                        Ação principal:
+                        Direciona o utilizador para os projetos.
+                    -->
+                    <a href="#projetos" class="button-primary">
+                        Conhecer os meus projetos ↗
+                    </a>
+                </div>
+
+
+                <!--
+                    Texto de apresentação:
+                    Resume os interesses e objetivos profissionais.
+                -->
+                <p class="hero-description">
+
+                    Interessado no desenvolvimento de software,
+                    aplicações web e criação de soluções tecnológicas.
+                    Procuro transformar conhecimentos técnicos em
+                    projetos práticos e funcionais.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             4. SOBRE MIM
+        ====================================== -->
+
+        <!--
+            Secção dedicada à apresentação pessoal,
+            formação e interesses profissionais.
+        -->
+        <section class="about section-container" id="sobre">
+
+            <div class="section-heading">
+
+                <!-- Identificador visual da secção -->
+                <span class="section-label">
+                    01 / SOBRE MIM
+                </span>
+
+                <h2>
+                    Conheça um pouco sobre mim.
+                </h2>
+
+            </div>
+
+
+            <!--
+                Agrupa os parágrafos da apresentação pessoal.
+                Utilizamos p para separar ideias em parágrafos.
+            -->
+            <div class="about-content">
+
+                <p>
+
+                    Sou estudante de Engenharia Informática e
+                    Comunicações na Universidade Óscar Ribas.
+                    Tenho interesse pelo desenvolvimento de software,
+                    especialmente na construção de aplicações web
+                    e sistemas orientados a dados.
+
+                </p>
+
+
+                <p>
+
+                    Atualmente, estou a desenvolver as minhas
+                    competências em programação, desenvolvimento
+                    frontend, backend e bases de dados, através
+                    de estudos e projetos práticos.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             5. PROJETOS
+        ====================================== -->
+
+        <!--
+            Secção responsável pela apresentação
+            dos trabalhos e projetos desenvolvidos.
+        -->
+        <section class="projects section-container" id="projetos">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    02 / PORTFÓLIO
+                </span>
+
+                <h2>
+                    Projetos em destaque.
+                </h2>
+
+                <p>
+                    Alguns dos projetos desenvolvidos durante
+                    o meu percurso de aprendizagem.
+                </p>
+
+            </div>
+
+
+            <!--
+                Container dos cartões de projetos.
+                Cada article representa um projeto independente.
+            -->
+            <div class="projects-grid">
+
+
+                <!-- PROJETO 01 -->
+                <article class="project-card">
+
+                    <div class="project-number">
+                        PROJETO 01
+                    </div>
+
+                    <h3>
+                        Portfólio pessoal
+                    </h3>
+
+                    <p>
+                        Desenvolvimento de uma página pessoal
+                        para apresentar o meu percurso,
+                        competências e projetos.
+                    </p>
+
+                    <!-- Tecnologias utilizadas no projeto -->
+                    <div class="project-technologies">
+
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+
+                    </div>
+
+                    <!-- Link para a demonstração do projeto -->
+                    <a href="#" class="project-link">
+                        Ver projeto ↗
+                    </a>
+
+                </article>
+
+
+                <!-- PROJETO 02 -->
+                <article class="project-card">
+
+                    <div class="project-number">
+                        PROJETO 02
+                    </div>
+
+                    <h3>
+                        Sistema de gestão
+                    </h3>
+
+                    <p>
+                        Projeto académico de desenvolvimento
+                        de um sistema para gestão de informações
+                        e operações.
+                    </p>
+
+                    <div class="project-technologies">
+
+                        <span>C#</span>
+                        <span>POO</span>
+                        <span>SQL</span>
+
+                    </div>
+
+                    <a href="#" class="project-link">
+                        Ver projeto ↗
+                    </a>
+
+                </article>
+
+
+                <!-- PROJETO 03 -->
+                <article class="project-card">
+
+                    <div class="project-number">
+                        PROJETO 03
+                    </div>
+
+                    <h3>
+                        Aplicação web
+                    </h3>
+
+                    <p>
+                        Espaço reservado para um projeto de
+                        desenvolvimento web com tecnologias
+                        frontend e backend.
+                    </p>
+
+                    <div class="project-technologies">
+
+                        <span>JavaScript</span>
+                        <span>Web</span>
+
+                    </div>
+
+                    <a href="#" class="project-link">
+                        Ver projeto ↗
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             6. COMPETÊNCIAS
+        ====================================== -->
+
+        <!--
+            Apresenta as tecnologias e ferramentas
+            com as quais o utilizador trabalha ou estuda.
+        -->
+        <section class="skills section-container" id="competencias">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    03 / TECNOLOGIAS
+                </span>
+
+                <h2>
+                    Competências técnicas.
+                </h2>
+
+                <p>
+                    Tecnologias e ferramentas que fazem parte
+                    do meu percurso de aprendizagem.
+                </p>
+
+            </div>
+
+
+            <!--
+                Grelha que organiza os cartões de competências.
+                Cada skill-item representa uma tecnologia.
+            -->
+            <div class="skills-grid">
+
+
+                <div class="skill-item">
+                    <span>01</span>
+                    <h3>HTML5</h3>
+                    <p>Estruturação de páginas web.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>02</span>
+                    <h3>CSS3</h3>
+                    <p>Estilização e responsividade.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>03</span>
+                    <h3>JavaScript</h3>
+                    <p>Fundamentos de programação web.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>04</span>
+                    <h3>React</h3>
+                    <p>Desenvolvimento frontend.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>05</span>
+                    <h3>Java</h3>
+                    <p>Programação orientada a objetos.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>06</span>
+                    <h3>SQL</h3>
+                    <p>Fundamentos de bases de dados.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>07</span>
+                    <h3>Git & GitHub</h3>
+                    <p>Controlo de versões.</p>
+                </div>
+
+
+                <div class="skill-item">
+                    <span>08</span>
+                    <h3>Node.js</h3>
+                    <p>Estudo de desenvolvimento backend.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             7. FORMAÇÃO ACADÉMICA
+        ====================================== -->
+
+        <section class="education section-container" id="formacao">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    04 / FORMAÇÃO
+                </span>
+
+                <h2>
+                    Formação académica.
+                </h2>
+
+            </div>
+
+
+            <!--
+                Cartão de formação:
+                Apresenta instituição, curso, período e estado.
+            -->
+            <div class="education-card">
+
+                <div>
+
+                    <span class="education-date">
+                        2025 — Presente
+                    </span>
+
+                    <h3>
+                        Engenharia Informática e Comunicações
+                    </h3>
+
+                    <p>
+                        Universidade Óscar Ribas
+                    </p>
+
+                    <span class="education-location">
+                        Luanda, Angola
+                    </span>
+
+                </div>
+
+
+                <span class="education-status">
+                    Em curso
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             8. CONTACTOS
+        ====================================== -->
+
+        <!--
+            Secção onde os visitantes podem encontrar
+            formas de entrar em contacto contigo.
+        -->
+        <section class="contact section-container" id="contactos">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    05 / CONTACTOS
+                </span>
+
+                <h2>
+                    Vamos conversar?
+                </h2>
+
+                <p>
+                    Estou aberto a oportunidades de aprendizagem,
+                    colaboração e desenvolvimento de projetos.
+                </p>
+
+            </div>
+
+
+            <!--
+                Links de contacto:
+                mailto: abre o programa de email do visitante.
+                Os restantes links direcionam para redes profissionais.
+            -->
+            <div class="contact-links">
+
+                <a href="mailto:teuemail@example.com">
+                    Email ↗
+                </a>
+
+                <a
+                    href="https://github.com/NunoRicardoPinto"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub ↗
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    LinkedIn ↗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         9. FOOTER — RODAPÉ
+    ====================================== -->
+
+    <!--
+        FOOTER:
+        Representa a área final do documento.
+        Normalmente contém direitos reservados,
+        identificação e links auxiliares.
+    -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <a href="#inicio" class="logo">
+                NUNO PINTO<span>.</span>
+            </a>
+
+            <p>
+                © 2026 Nuno Pinto. Todos os direitos reservados.
+            </p>
+
+            <!--
+                Link de navegação interna para regressar ao topo.
+            -->
+            <a href="#inicio">
+                Voltar ao início ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
